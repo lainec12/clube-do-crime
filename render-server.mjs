@@ -10,7 +10,7 @@ const db={prepare(query){
   let i=0;
   let text=query.replace(/\?/g,()=>'$'+(++i));
   const registration=query.startsWith('INSERT INTO members');
-  if(registration) text=text.replace('SELECT $1,$2,$3,$4,$5,$6','SELECT $1::text,$2::text,$3::text,$4::text,$5::bigint,$6::bigint');
+  if(registration) text=text.replace('SELECT $1,$2,$3,$4,$5,$6,$7,$8,$9','SELECT $1::text,$2::text,$3::text,$4::text,$5::bigint,$6::bigint,$7::text,$8::text,$9::text');
   return {bind(...values){
     async function execute(){
       if(!registration) return pool.query(text,values);

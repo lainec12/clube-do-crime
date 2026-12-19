@@ -4,3 +4,7 @@ CREATE INDEX IF NOT EXISTS members_room ON members(room_code);
 CREATE TABLE IF NOT EXISTS messages (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, room_code TEXT NOT NULL REFERENCES rooms(code) ON DELETE CASCADE, player_id TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL, created_at BIGINT NOT NULL);
 CREATE INDEX IF NOT EXISTS messages_room_id ON messages(room_code,id);
 CREATE INDEX IF NOT EXISTS messages_player_id ON messages(player_id,id);
+
+ALTER TABLE members ADD COLUMN IF NOT EXISTS avatar TEXT NOT NULL DEFAULT 'avatar-01';
+ALTER TABLE members ADD COLUMN IF NOT EXISTS codename TEXT NOT NULL DEFAULT '';
+ALTER TABLE members ADD COLUMN IF NOT EXISTS specialty TEXT NOT NULL DEFAULT 'detective';
